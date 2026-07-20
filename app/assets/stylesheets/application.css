@@ -1,0 +1,326 @@
+/*
+ * This is a manifest file that'll be compiled into application.css.
+ *
+ * With Propshaft, assets are served efficiently without preprocessing steps. You can still include
+ * application-wide styles in this file, but keep in mind that CSS precedence will follow the standard
+ * cascading order, meaning styles declared later in the document or manifest will override earlier ones,
+ * depending on specificity.
+ *
+ * Consider organizing styles into separate files for maintainability.
+ */
+
+:root {
+  --ink: #201915;
+  --paper: #fffaf0;
+  --page: #f5e9d1;
+  --rule: #6f211f;
+  --rule-dark: #26170f;
+  --green: #1f5c42;
+  --blue: #24466f;
+  --gold: #9c6b1c;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+  background:
+    linear-gradient(90deg, rgba(38, 23, 15, 0.06) 1px, transparent 1px),
+    linear-gradient(rgba(38, 23, 15, 0.04) 1px, transparent 1px),
+    var(--page);
+  background-size: 18px 18px;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  color: var(--ink);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+body::before {
+  display: block;
+  max-width: 760px;
+  margin: 24px auto 0;
+  padding: 10px 18px;
+  border: 3px double var(--rule-dark);
+  background: var(--rule);
+  color: var(--paper);
+  content: "Remote Waitlist Manager";
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+body > h1,
+body > p,
+body > form,
+body > .cat-waiter,
+body > .current-parties,
+body > #party-status {
+  max-width: 760px;
+  margin-right: auto;
+  margin-left: auto;
+}
+
+body > h1 {
+  margin-top: 0;
+  margin-bottom: 0;
+  padding: 30px 28px 18px;
+  border-right: 3px double var(--rule-dark);
+  border-left: 3px double var(--rule-dark);
+  background: var(--paper);
+  color: var(--rule);
+  font-size: clamp(2rem, 7vw, 3.5rem);
+  line-height: 1;
+  text-align: center;
+}
+
+body > h1::after {
+  display: block;
+  width: 72%;
+  height: 8px;
+  margin: 20px auto 0;
+  border-top: 3px double var(--rule-dark);
+  border-bottom: 1px solid var(--rule-dark);
+  content: "";
+}
+
+body > p,
+body > form,
+body > .cat-waiter,
+body > .current-parties,
+body > #party-status {
+  padding-right: 28px;
+  padding-left: 28px;
+  border-right: 3px double var(--rule-dark);
+  border-left: 3px double var(--rule-dark);
+  background: var(--paper);
+}
+
+.cat-waiter {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 0;
+  margin-bottom: 0;
+  padding-top: 2px;
+  padding-bottom: 4px;
+}
+
+.cat-waiter img {
+  display: block;
+  width: clamp(104px, 24vw, 156px);
+  height: auto;
+  filter: drop-shadow(5px 6px 0 rgba(38, 23, 15, 0.18));
+}
+
+body > p {
+  margin-top: 0;
+  margin-bottom: 0;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  text-align: center;
+}
+
+body > p strong,
+.party-status strong {
+  color: var(--rule);
+  font-variant: small-caps;
+}
+
+form {
+  padding-top: 10px;
+  padding-bottom: 28px;
+}
+
+form > div {
+  margin: 0 0 18px;
+}
+
+label {
+  display: block;
+  margin-bottom: 5px;
+  color: var(--rule-dark);
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+input[type="text"],
+input[type="number"] {
+  width: 100%;
+  min-height: 44px;
+  padding: 9px 10px;
+  border: 2px inset #9b7d55;
+  background: #fffdf7;
+  color: var(--ink);
+  font: inherit;
+}
+
+input[type="text"]:focus,
+input[type="number"]:focus {
+  outline: 3px solid rgba(36, 70, 111, 0.25);
+  outline-offset: 2px;
+}
+
+input[type="submit"],
+button {
+  min-height: 42px;
+  padding: 8px 18px;
+  border: 3px double var(--rule-dark);
+  background: var(--green);
+  color: var(--paper);
+  cursor: pointer;
+  font: 700 1rem Georgia, "Times New Roman", serif;
+}
+
+input[type="submit"]:hover,
+button:hover {
+  background: var(--rule);
+}
+
+ul {
+  margin-top: 8px;
+}
+
+.current-parties {
+  margin-top: 0;
+  margin-bottom: 0;
+  padding-top: 18px;
+  padding-bottom: 22px;
+}
+
+.current-parties h2 {
+  margin: 0 0 14px;
+  color: var(--rule);
+  font-size: 1.25rem;
+  font-variant: small-caps;
+  text-align: center;
+}
+
+.current-parties__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(118px, 1fr));
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.current-parties__item {
+  min-height: 168px;
+  padding: 8px;
+  border-top: 1px solid rgba(38, 23, 15, 0.35);
+  border-bottom: 3px double rgba(38, 23, 15, 0.45);
+  text-align: center;
+}
+
+.current-parties__image {
+  display: block;
+  width: 72px;
+  height: 66px;
+  margin: 0 auto 8px;
+  object-fit: contain;
+  filter: sepia(0.08) drop-shadow(3px 4px 0 rgba(38, 23, 15, 0.14));
+}
+
+.current-parties__name,
+.current-parties__meta {
+  display: block;
+}
+
+.current-parties__name {
+  color: var(--rule-dark);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.current-parties__meta {
+  color: #5b4a36;
+  font-size: 0.88rem;
+}
+
+.current-parties__empty {
+  margin: 0;
+  color: #5b4a36;
+  text-align: center;
+}
+
+.party-status {
+  margin-top: 0;
+  padding-top: 18px;
+  padding-bottom: 28px;
+  border-bottom: 3px double var(--rule-dark);
+  text-align: center;
+}
+
+.party-status p {
+  margin: 0 0 12px;
+}
+
+.party-status p:first-child {
+  display: inline-block;
+  margin-bottom: 18px;
+  padding: 5px 12px;
+  border: 1px solid currentColor;
+  font-size: 1.1rem;
+}
+
+.party-status--waiting p:first-child {
+  color: var(--gold);
+}
+
+.party-status--ready p:first-child {
+  color: var(--green);
+}
+
+.party-status--in-service p:first-child {
+  color: var(--blue);
+}
+
+.party-status--completed p:first-child {
+  color: var(--rule);
+}
+
+.party-status form {
+  padding: 6px 0 0;
+}
+
+.party-status .current-parties {
+  margin-top: 22px;
+  padding: 18px 0 0;
+  border-top: 3px double var(--rule-dark);
+}
+
+@media (max-width: 820px) {
+  body::before {
+    margin: 12px 12px 0;
+  }
+
+  body > h1,
+  body > p,
+  body > form,
+  body > .cat-waiter,
+  body > .current-parties,
+  body > #party-status {
+    max-width: none;
+    margin-right: 12px;
+    margin-left: 12px;
+    padding-right: 18px;
+    padding-left: 18px;
+  }
+
+  .cat-waiter {
+    justify-content: center;
+    padding-bottom: 10px;
+  }
+
+  .current-parties__list {
+    grid-template-columns: repeat(auto-fit, minmax(104px, 1fr));
+  }
+}

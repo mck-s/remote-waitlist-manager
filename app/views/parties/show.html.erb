@@ -1,0 +1,15 @@
+<h1><%= @party.name %></h1>
+
+<figure class="cat-waiter">
+  <%= image_tag "waiter.png",
+                alt: "Cat waiter",
+                width: 359,
+                height: 517 %>
+</figure>
+
+<p>
+  <strong>Party size:</strong>
+  <%= @party.party_size %>
+</p>
+
+<%= render "status", party: @party %>

@@ -1,0 +1,32 @@
+<div
+  id="party-status"
+  class="party-status party-status--<%= party.status.dasherize %>"
+  <% unless party.completed? %>
+    hx-get="<%= status_party_path(party.public_token) %>"
+    hx-trigger="every 2s"
+    hx-target="this"
+    hx-swap="outerHTML"
+  <% end %>
+>
+  <p>
+    <strong>Status:</strong>
+    <%= party.status.humanize %>
+  </p>
+
+  <% if party.waiting? %>
+    <p>Please wait. We’ll let you know when your table is ready.</p>
+  <% elsif party.ready? %>
+    <p>Your table is ready!</p>
+
+    <%= button_to "Check in",
+                  check_in_party_path(party.public_token),
+                  method: :post %>
+  <% elsif party.in_service? %>
+    <p>You are checked in and currently being seated.</p>
+  <% elsif party.completed? %>
+    <p>Your visit is complete. Thank you!</p>
+  <% end %>
+
+  <%= render "current_parties",
+             parties: party.restaurant.parties.current.in_queue_order %>
+</div>

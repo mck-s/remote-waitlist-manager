@@ -1,0 +1,28 @@
+<section class="current-parties" aria-labelledby="current-parties-heading">
+  <h2 id="current-parties-heading">
+    Current parties (<%= parties.size %>)
+  </h2>
+
+  <% if parties.any? %>
+    <ol class="current-parties__list">
+      <% parties.each do |party| %>
+        <li class="current-parties__item">
+          <%= image_tag "party.png",
+                        alt: "",
+                        width: 169,
+                        height: 155,
+                        class: "current-parties__image" %>
+
+          <span class="current-parties__name"><%= party.name %></span>
+          <span class="current-parties__meta">
+            <%= party.party_size %>
+            <%= "seat".pluralize(party.party_size) %>,
+            <%= party.status.humanize.downcase %>
+          </span>
+        </li>
+      <% end %>
+    </ol>
+  <% else %>
+    <p class="current-parties__empty">No current parties.</p>
+  <% end %>
+</section>

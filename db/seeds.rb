@@ -1,0 +1,1 @@
+Restaurant.first_or_create!

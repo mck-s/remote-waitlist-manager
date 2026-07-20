@@ -1,0 +1,39 @@
+<h1>Join the waitlist</h1>
+
+<figure class="cat-waiter">
+  <%= image_tag "waiter.png",
+                alt: "Cat waiter",
+                width: 359,
+                height: 517 %>
+</figure>
+
+<%= render "current_parties", parties: @current_parties %>
+
+<%= form_with model: @party do |form| %>
+  <% if @party.errors.any? %>
+    <div>
+      <h2>Please correct the following:</h2>
+
+      <ul>
+        <% @party.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <%= form.label :name, "Your name" %>
+    <%= form.text_field :name, required: true %>
+  </div>
+
+  <div>
+    <%= form.label :party_size, "Party size" %>
+    <%= form.number_field :party_size,
+                          min: 1,
+                          max: Restaurant::CAPACITY,
+                          required: true %>
+  </div>
+
+  <%= form.submit "Join waitlist" %>
+<% end %>
